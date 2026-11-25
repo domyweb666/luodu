@@ -78,6 +78,13 @@ enum Rules {
         return Tip(k: w.k, t: w.t[n % w.t.count])
     }
 
+    /// 翻書時這一頁要給大人看的提問。前三次只念不問，第 4 次起才有，一次一句輪著來。
+    /// n 是這次念之前已經念過幾次。
+    static func question(_ questions: [String], n: Int) -> String? {
+        guard n >= 3, !questions.isEmpty else { return nil }
+        return questions[(n - 3) % questions.count]
+    }
+
     /// index.html:272
     static func doneText(n: Int, totalLogs: Int) -> String {
         switch n {

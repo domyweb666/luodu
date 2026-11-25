@@ -7,6 +7,8 @@ struct ReaderView: View {
     let content: BookContent
     /// 念過 3 次以後，最後一頁才出現訊號按鈕（跟主畫面一樣）
     let showChips: Bool
+    /// 這次念之前已經念過幾次，決定要不要出現提問、輪到哪一句
+    let readCount: Int
     var onDone: ([String]) -> Void
 
     @Environment(Store.self) private var store
@@ -14,15 +16,19 @@ struct ReaderView: View {
     @State private var page: Int
     @State private var selected: Set<String> = []
 
-    init(book: Book, content: BookContent, showChips: Bool, startPage: Int = 0, onDone: @escaping ([String]) -> Void) {
+    init(book: Book, content: BookContent, showChips: Bool, readCount: Int, startPage: Int = 0, onDone: @escaping ([String]) -> Void) {
         self.book = book
         self.content = content
         self.showChips = showChips
+        self.readCount = readCount
         self.onDone = onDone
         _page = State(initialValue: max(0, min(startPage, content.pages.count)))
     }
 
     private var pageCount: Int { content.pages.count }
+
+    /// 停在同一頁多久以後，讓手機照平常的設定自己鎖。大人陪睡睡著了，螢幕不會亮一整晚。
+    private static let awakeSeconds = 600
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -57,6 +63,17 @@ struct ReaderView: View {
                 }
             }
             .padding(.leading, 6)
+        }
+        // 每翻一頁重新算一次
+        .task(id: page) {
+            UIApplication.shared.isIdleTimerDisabled = true
+            try? await Task.sleep(for: .seconds(ReaderView.awakeSeconds))
+            if !Task.isCancelled {
+                UIApplication.shared.isIdleTimerDisabled = false
+            }
+        }
+        .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
         }
     }
 
@@ -96,6 +113,17 @@ struct ReaderView: View {
                     .padding(.horizontal, 24)
                     .padding(.top, 12)
                     .accessibilityLabel("給大人的提示：\(hint)")
+            }
+
+            if let question = Rules.question(item.questions ?? [], n: readCount) {
+                Text("問：\(question)")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 6)
+                    .accessibilityLabel("給大人的提問：\(question)")
             }
         }
         .padding(.top, 48)

@@ -86,6 +86,8 @@ jobs:
           shot 10-reader-page2 -readerPage 1
           shot 11-reader-end -readerPage 4
           shot 12-main-book -startPage 1
+          echo '{"books":[{"id":"r0","name":"紅球球在哪裡","packageId":"red-ball"}],"logs":[{"id":"l1","bookId":"r0","ts":1},{"id":"l2","bookId":"r0","ts":2},{"id":"l3","bookId":"r0","ts":3}],"current":"r0"}' > "$data/Library/Application Support/luodu.v1.json"
+          shot 13-reader-question -importBook "$PWD/samples/red-ball.luodubook" -readerPage 0
 
       - name: Upload log
         if: always()

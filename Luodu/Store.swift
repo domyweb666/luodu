@@ -190,7 +190,7 @@ final class Store {
             }
             let content = BookContent(
                 title: package.title,
-                pages: package.pages.map { BookContent.Page(text: $0.text, hint: $0.hint) }
+                pages: package.pages.map { BookContent.Page(text: $0.text, hint: $0.hint, questions: $0.questions) }
             )
             try JSONEncoder().encode(content).write(to: dir.appendingPathComponent("content.json"), options: .atomic)
         } catch {

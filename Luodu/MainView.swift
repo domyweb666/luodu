@@ -44,6 +44,7 @@ struct MainView: View {
                     book: book,
                     content: content,
                     showChips: store.count(of: book.id) >= 3,
+                    readCount: store.count(of: book.id),
                     startPage: MainView.readerStartPage
                 ) { signals in
                     logRead(book, signals: signals)

@@ -4,7 +4,7 @@
     python tools/pack_book.py <書的資料夾>
 
 資料夾裡要有：
-    書.txt        書名、代號、每一頁的字和提示
+    書.txt        書名、代號、每一頁的字、提示、提問
     1.jpg 2.jpg … 每頁一張圖（jpg 或 png 都可以），檔名就是頁碼
     封面.jpg      可以沒有，沒有就用第 1 頁當封面
 
@@ -31,7 +31,7 @@ def fail(message):
 
 
 def parse_text(raw):
-    """回傳 (書名, 代號, [ {text, hint}, ... ])"""
+    """回傳 (書名, 代號, [ {text, hint, questions}, ... ])"""
     title = ""
     book_id = ""
     pages = []
@@ -39,7 +39,7 @@ def parse_text(raw):
     for line in raw.splitlines():
         line = line.strip()
         if line.startswith("#"):
-            current = {"lines": [], "hint": ""}
+            current = {"lines": [], "hint": "", "questions": []}
             pages.append(current)
             continue
         if current is None:
@@ -56,9 +56,14 @@ def parse_text(raw):
         m = re.match(r"^提示[：:]\s*(.*)$", line)
         if m:
             current["hint"] = m.group(1).strip()
-        else:
-            current["lines"].append(line)
-    result = [{"text": "\n".join(p["lines"]), "hint": p["hint"]} for p in pages]
+            continue
+        m = re.match(r"^提問[：:]\s*(.*)$", line)
+        if m:
+            if m.group(1).strip():
+                current["questions"].append(m.group(1).strip())
+            continue
+        current["lines"].append(line)
+    result = [{"text": "\n".join(p["lines"]), "hint": p["hint"], "questions": p["questions"]} for p in pages]
     return title, book_id, result
 
 
@@ -113,6 +118,8 @@ def main():
         item = {"text": page["text"], "image": encode_image(image_path)}
         if page["hint"]:
             item["hint"] = page["hint"]
+        if page["questions"]:
+            item["questions"] = page["questions"]
         out_pages.append(item)
 
     extra = find_image(folder, str(len(pages) + 1))
@@ -131,6 +138,8 @@ def main():
     for number, page in enumerate(pages, start=1):
         first = page["text"].splitlines()[0] if page["text"] else "（沒有字）"
         print("  第 %d 頁：%s%s" % (number, first, "　提示：" + page["hint"] if page["hint"] else ""))
+        for question in page["questions"]:
+            print("      提問：" + question)
 
 
 if __name__ == "__main__":

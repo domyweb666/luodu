@@ -29,6 +29,20 @@ final class RulesTests: XCTestCase {
         XCTAssertNotEqual(Rules.tip(n: 6, jie: 0).k, "去找真的")
     }
 
+    func testQuestionOnlyFromFourthRead() {
+        let q = ["甲", "乙"]
+        XCTAssertNil(Rules.question(q, n: 0))
+        XCTAssertNil(Rules.question(q, n: 2))
+        XCTAssertEqual(Rules.question(q, n: 3), "甲")
+    }
+
+    func testQuestionRotates() {
+        let q = ["甲", "乙", "丙"]
+        XCTAssertEqual((3...7).map { Rules.question(q, n: $0) }, ["甲", "乙", "丙", "甲", "乙"])
+        XCTAssertEqual(Rules.question(["甲"], n: 30), "甲")
+        XCTAssertNil(Rules.question([], n: 30))
+    }
+
     func testDoneText() {
         XCTAssertEqual(Rules.doneText(n: 1, totalLogs: 1), "種下去了。")
         XCTAssertEqual(Rules.doneText(n: 2, totalLogs: 2), "還在土裡，正常的。")

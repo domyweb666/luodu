@@ -7,6 +7,7 @@ struct BookPackage: Equatable {
     struct Page: Equatable {
         var text: String
         var hint: String?
+        var questions: [String] = []
         var image: Data
     }
 
@@ -43,6 +44,7 @@ struct BookPackage: Equatable {
         struct RawPage: Decodable {
             var text: String?
             var hint: String?
+            var questions: [String]?
             var image: Data
         }
 
@@ -78,6 +80,9 @@ struct BookPackage: Equatable {
             pages.append(Page(
                 text: (page.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines),
                 hint: (hint?.isEmpty ?? true) ? nil : hint,
+                questions: (page.questions ?? [])
+                    .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                    .filter { !$0.isEmpty },
                 image: page.image
             ))
         }
@@ -93,6 +98,8 @@ struct BookContent: Codable, Equatable {
     struct Page: Codable, Equatable {
         var text: String
         var hint: String?
+        /// 以前裝的書沒有這一欄
+        var questions: [String]? = nil
     }
 
     var title: String

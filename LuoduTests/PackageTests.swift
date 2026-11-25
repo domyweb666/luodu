@@ -91,6 +91,34 @@ final class PackageTests: XCTestCase {
         XCTAssertEqual(package.id, "etcredball")
     }
 
+    func testParsesQuestions() throws {
+        let image = png().base64EncodedString()
+        let package = try BookPackage.parse(packageJSON(pages: [
+            ["text": "一", "questions": [" 球在哪裡？ ", "  ", "球是什麼顏色？"], "image": image],
+            ["text": "二", "image": image],
+        ]))
+        XCTAssertEqual(package.pages[0].questions, ["球在哪裡？", "球是什麼顏色？"])
+        XCTAssertEqual(package.pages[1].questions, [])
+    }
+
+    func testInstallKeepsQuestions() throws {
+        let store = Store(fileURL: tempStoreURL())
+        let image = png().base64EncodedString()
+        let book = try store.install(BookPackage.parse(packageJSON(pages: [
+            ["text": "一", "questions": ["球在哪裡？"], "image": image],
+        ])))
+        XCTAssertEqual(store.content(of: book.id)?.pages[0].questions, ["球在哪裡？"])
+    }
+
+    /// 這版之前裝進手機的書，content.json 沒有提問那一欄，要照樣翻得開
+    func testOldInstalledContentStillReads() throws {
+        let old = Data(#"{"title":"舊書","pages":[{"text":"一","hint":"停三秒。"},{"text":"二"}]}"#.utf8)
+        let content = try JSONDecoder().decode(BookContent.self, from: old)
+        XCTAssertEqual(content.pages.count, 2)
+        XCTAssertEqual(content.pages[0].hint, "停三秒。")
+        XCTAssertNil(content.pages[0].questions)
+    }
+
     // MARK: 安裝
 
     func testInstallCreatesReadableBook() throws {
@@ -171,5 +199,7 @@ final class PackageTests: XCTestCase {
         XCTAssertEqual(package.id, "red-ball")
         XCTAssertEqual(package.pages.count, 4)
         XCTAssertEqual(package.pages[1].text, "在桌子下面嗎？\n沒有。")
+        XCTAssertEqual(package.pages[0].questions, ["球去哪裡了？", "球是什麼顏色？"])
+        XCTAssertEqual(package.pages[2].questions, [])
     }
 }
