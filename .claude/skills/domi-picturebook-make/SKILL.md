@@ -1,6 +1,6 @@
 ---
 name: domi-picturebook-make
-description: 繪本 Agent 的製作線（《兒童繪本》書 3-5 到 3-9）：角色母版、Codex 產圖 gen.py（身分段＋場景段＋構圖段）與並排驗收、upscale、book.json 排字與注音、錄音腳本、make_book.py 組成影印店 PDF 與護貝活頁。由 domi-picturebook-control 轉接，劇本點頭後才進。
+description: 繪本 Agent 的製作線（《兒童繪本》書 3-5 到 3-9）：角色母版、gen.py 產圖（OpenAI API 或 Codex；身分段＋場景段＋構圖段）與並排驗收、upscale、book.json 排字與注音、錄音腳本、make_book.py 組成影印店 PDF 與護貝活頁。由 domi-picturebook-control 轉接，劇本點頭後才進。
 ---
 
 # 繪本 Agent｜製作線（3-5 到 3-9）
@@ -8,13 +8,13 @@ description: 繪本 Agent 的製作線（《兒童繪本》書 3-5 到 3-9）：
 > 上游：`domi-picturebook-control`（規格卡、劇本、面序，閘門 3 已過）。下游：`domi-picturebook-trial`。
 > 全域約束（六道閘門、零自評、❓ 停點、🔴 禁止清單、會過時要查、**公開 repo 隱私**、原創）以總管第四節為準，本支不得覆寫。
 > 知識：原書全文在 `references/書/`；實作經驗在 `references/繪本製作經驗.md`；印刷規格在 `references/兒童繪本-印刷規格.md`。
-> 工具：repo 裡的 `繪本/tools/make_book.py`（正本）；本 skill 的 `scripts/` 有同一份副本，以及產圖範本 `gen_範本.py`、`upscale_範本.py`（取自《誰的尾巴？》）。
+> 工具：repo 裡的 `繪本/tools/make_book.py`（組書）、`繪本/tools/imagegen.py`（產圖，OpenAI API 與 Codex 兩種）是正本，安裝與操作步驟在 `references/工具說明-README.md`。本 skill 的 `scripts/` 有同一份副本，以及產圖範本 `gen_範本.py`、`upscale_範本.py`（取自《誰的尾巴？》）、`env.example`、`requirements.txt`。
 
 ## 進場檢查
 
 `繪本/{書名}/劇本.md` 要有：規格卡（閘門 2 過）、逐面劇本（五項檢查寫了結果）、面序與節奏地圖、閘門 3 的點頭紀錄。缺 → 講清楚缺哪個、缺了會壞在哪，問多米要先補，還是做暫定版。
 
-**先讀 `references/繪本製作經驗.md`**。裡面「目前定版」是多米已經做過的決定（只用動物、加注音、思源黑體 Bold 40pt／書名 56pt、Codex 產圖），一般書照做不再問。注意兩處和原書不同、以定版為準：書 3-7 說「不加注音」，定版加注音；書 3-7 說封面放她的照片，一般書不放照片頁。客製書的照片頁與代入主角依規格卡的客製層。
+**先讀 `references/繪本製作經驗.md` 和 `references/工具說明-README.md`**。「目前定版」是多米已經做過的決定（只用動物、加注音、思源黑體 Bold 40pt／書名 56pt、範本是《誰的尾巴？》），一般書照做不再問。注意兩處和原書不同、以定版為準：書 3-7 說「不加注音」，定版加注音；書 3-7 說封面放她的照片，一般書不放照片頁。客製書的照片頁與代入主角依規格卡的客製層。
 
 ---
 
@@ -22,9 +22,14 @@ description: 繪本 Agent 的製作線（《兒童繪本》書 3-5 到 3-9）：
 
 讀：`references/書/2部-04-寫實度與畫風.md`、`references/書/2部-10-客製化.md`、`references/書/2部-13-AI生圖的角色一致性.md`
 
-**先查證（每次開新書必做）**：Codex 目前可用的模型名稱與額度（`繪本製作經驗.md` 記的是 `gpt-5.6-terra`、Go 方案一天約 15 張；會變）。換工具時看四項：多參考圖、局部編輯、存角色、關閉訓練資料。一本書只用一個工具。查完在劇本「查證紀錄」記一行。
+**產圖方式**（`tools/imagegen.py`，在 `繪本/.env` 設定，見 `scripts/env.example`）：
+- **openai**：`.env` 填 `OPENAI_API_KEY`，照張數計費；`OPENAI_IMAGE_QUALITY=low` 先試構圖，定了再改 `high` 重產。
+- **codex**：沒填 key 就自動改用 Codex CLI，走 ChatGPT 帳號額度（Go 方案一天約 15 張），模型在 `CODEX_MODEL`。
+- `.env` 和 API key **絕對不准 commit**（已在 .gitignore）；Agent 不准把 key 寫進任何檔案、劇本或對話紀錄，要填由多米自己填。
 
-**做法**：新書複製 `繪本/誰的尾巴/` 整個資料夾（或從 `scripts/gen_範本.py` 開始），改 `ai/gen.py` 的四段：
+**先查證（每次開新書必做）**：`OPENAI_IMAGE_MODEL`、`CODEX_MODEL` 的模型名稱還能不能用、目前價格與額度（會變；API 回 401／403／404／429 時多半是這些）。換工具時看四項：多參考圖、局部編輯、存角色、關閉訓練資料。一本書只用一種產圖方式和模型，中途換等於換畫家。查完在劇本「查證紀錄」記一行。
+
+**做法**：新書複製 `繪本/誰的尾巴/` 整個資料夾（或從 `scripts/gen_範本.py` 開始），改 `ai/gen.py` 的四段（prompt 用英文寫）：
 1. **STYLE**（畫風段，整本不改）：兒童繪本、柔和水彩色鉛筆、圓弧友善造型、乾淨不雜、物件寫實角色可愛、淺色背景、不放可怕元素（不放尖牙、大黑影、深色背景）。
 2. **CHARS**（身分段，每頁一字不改）：每個角色一行，外型、顏色、標誌物。同類角色（兩朵雲）要寫大小差幾倍。
 3. **MASTER**（母版 prompt）：所有角色正面全身、分開不重疊、素色背景、無字。
@@ -56,7 +61,7 @@ description: 繪本 Agent 的製作線（《兒童繪本》書 3-5 到 3-9）：
 - 奇數面左側 10% 留空、偶數面右側 10% 留空（裝訂側）。
 - 圖上不准有字、注音、頁碼、浮水印。
 
-**順序**：先產一張普通頁＋翻轉頁（`python ai/gen.py p2 p6`），兩張看過再產其他頁（`python ai/gen.py`，一次 3 張並行）。不准從第 1 頁一路產到最後一頁。額度到了就只補缺的：`python ai/gen.py p4 p5`。中途停掉批次，要另外結束背景的 codex 程序。
+**順序**：先產一張普通頁＋翻轉頁（`python ai/gen.py p2 p6`），兩張看過再產其他頁（`python ai/gen.py`，一次 3 張並行）。不准從第 1 頁一路產到最後一頁。額度到了就只補缺的：`python ai/gen.py p4 p5`。用 Codex 時中途停掉批次，要另外結束背景的 codex 程序。
 
 **每張都附原始母版，不附上一張成品**（gen.py 固定附 `master.png`）。只有局部錯 → 局部修改，不整張重產。
 
@@ -81,7 +86,7 @@ Agent 看圖時只能報「看得到的規格項」，不能說「一致性很�
 讀：`references/書/2部-05-兩歲的視覺.md`、`references/書/2部-11-對話式共讀.md`、印刷規格第 5、6 節、`繪本製作經驗.md`（注音、字型）
 
 **輸出**：`繪本/{書名}/book.json`，照範本《誰的尾巴？》的欄位：
-- `title`、`orientation: landscape`、`font`（思源黑體 Bold）、`body_pt: 40`、`title_pt: 56`；兩行字的頁面多的書加 `text_zone_mm: 42`
+- `title`、`orientation: landscape`、`font: {"path": "SourceHanSansTC-Bold.otf"}`（只寫檔名，make_book 會自動到字型資料夾或 `繪本/fonts/` 找；不要寫死自己電腦的完整路徑）、`body_pt: 40`、`title_pt: 56`；兩行字的頁面多的書加 `text_zone_mm: 42`
 - `faces`：照劇本面序；懸念頁加 `"reveal_next": true`；`text` 照劇本一字不改，槽位前用「……」；角落提問放 `prompt`（越短越好）
 - 倒數第二面 `adult`：等、接、加、誇、再五行（例句換成這本書的詞）＋「第一次只念不問，第三次起才停、才問」＋「去找真的」提問
 - `zhuyin` 表：逐字（或整詞）寫台灣教育部讀音，輕聲用 ˙（尾巴 ㄨㄟˇ ˙ㄅㄚ、什麼 ㄕㄣˊ ˙ㄇㄜ）。組書報告跳「沒有注音」就補
@@ -112,7 +117,7 @@ Agent 看圖時只能報「看得到的規格項」，不能說「一致性很�
 ```powershell
 $env:PYTHONIOENCODING='utf-8'; python ..\tools\make_book.py book.json
 ```
-需要 `pip install pillow reportlab`。在 claude.ai 沒有 repo 時，用本 skill 的 `scripts/make_book.py`。
+需要 `pip install -r requirements.txt`（在 `繪本/` 下）。找不到字型就照 README 安裝思源黑體 TC 版。在 claude.ai 沒有 repo 時，用本 skill 的 `scripts/make_book.py`。
 
 1. 讀 `out/檢查報告.txt`：有 ❌ 一律不送印，照訊息修（多半是懸念頁在左頁、總面數奇數、缺圖）。⚠️ 逐條跟多米說要不要修（字數超標、缺注音、圖會糊）。
 2. 看 `out/檢查_翻頁預覽.png`，報出看得到的問題（臉或目標物超出紅框、字壓到目標物、懸念頁的答案被同一跨頁看到）。PDF 截圖中間出現一條橫線是檢視程式的接縫，不是檔案問題。
