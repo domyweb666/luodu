@@ -4,7 +4,25 @@
 
 這個資料夾裡有五本我做過的書，《誰的尾巴？》是目前定版的範本，做新書就複製它來改。
 
+## 用 Claude Code 的快速開始
+
+有 [Claude Code](https://claude.com/claude-code) 的話，不用看下面的手動步驟，Claude 會帶你做。
+
+1. **下載這個 repo**：在 GitHub 頁面按綠色的「Code」→「Download ZIP」，解壓縮到你找得到的地方。會用 git 的話，`git clone` 也可以。
+2. **在下載的資料夾開 Claude Code**：要開在最外層、看得到 `.claude` 和 `繪本` 兩個資料夾的那一層，繪本 skill 才會自動載入。
+3. **跟 Claude 說「幫我做繪本」**。
+
+第一次用時，Claude 會先檢查電腦缺什麼，帶你補齊：
+
+- 裝 Python 套件，提醒你裝思源黑體
+- 問你幾個問題：怎麼稱呼你、孩子在書裡叫什麼、幾歲、誰念書給孩子聽。答案存成 `繪本/我的設定.md`，只留在你的電腦
+- 選產圖方式。用 OpenAI API 的話，Claude 會幫你建好 `繪本/.env`、打開記事本，你把 API key 貼在 `OPENAI_API_KEY=` 後面存檔就好（申請方式見下面「設定 API key」）
+
+設定好之後，一本書大概是這樣進行：Claude 先跟你確認孩子的程度，寫劇本給你看。你點頭才開始產圖，產角色母版給你看，你點頭才產每一頁，最後組成 PDF。每一關都要你確認，因為產圖要花錢，劇本改兩次就白花好幾張圖。
+
 ## 你需要準備
+
+（以下是不用 Claude Code、自己手動操作的說明。）
 
 1. **Python 3.10 以上**，再裝兩個套件：
    ```powershell
@@ -17,11 +35,21 @@
 
 ## 設定 API key
 
-把 `.env.example` 複製一份，改名成 `.env`，用記事本打開，填入你的 key：
+1. 到 [OpenAI API keys 頁面](https://platform.openai.com/api-keys) 登入，按「Create new secret key」，複製那串 `sk-` 開頭的文字。key 只會顯示一次。
+2. 到 OpenAI 的 Billing 頁面儲值。新帳號第一次用圖片模型，可能要先完成組織驗證（Verify Organization），不然會出現 403 錯誤。
+3. 把 `繪本/.env.example` 複製一份，改名成 `.env`（放在同一個資料夾），用記事本打開，把 key 貼在等號後面，不要加引號：
 
-```
-OPENAI_API_KEY=sk-你的key
-```
+   ```
+   OPENAI_API_KEY=sk-你的key
+   ```
+
+4. 檢查設定對不對：
+
+   ```powershell
+   python tools/check_setup.py
+   ```
+
+   想確認 key 真的能用，加上 `--test-image` 會產一張低畫質測試圖（會花一點錢）。
 
 `.env` 只存在你的電腦，不會被上傳。沒填 key 的話，腳本會改用 Codex CLI。
 
@@ -74,8 +102,13 @@ PDF 沒有放進 GitHub，下載後跑一次組書就會產生。
 |---|---|
 | `tools/make_book.py` | 組書腳本：排字、注音、出血、裁切線 |
 | `tools/imagegen.py` | 產圖模組：OpenAI API 和 Codex 兩種方式都在這裡 |
+| `tools/check_setup.py` | 環境檢查：套件、字型、設定檔、API key 缺什麼 |
+| `tools/sync_skills.py` | 改了經驗、原書、工具之後，同步進三支 skill |
 | `tools/兒童繪本-印刷規格.md` | 尺寸、出血、紙張、裝訂 |
 | `繪本製作經驗.md` | 做書流程和踩過的坑，做新書前先看 |
+| `書/` | 《兒童繪本》原書全文：給兩歲到五歲做繪本的原理與流程 |
+| `我的設定.範本.md` | 個人設定的範本。你的 `我的設定.md` 不會上傳 |
+| `../.claude/skills/` | 三支繪本 skill：總管（企劃寫稿）、製作（產圖印製）、試讀（診斷升級） |
 | `誰的尾巴/` | 定版範本：10 面，三次翻頁猜謎 |
 | `小雲回家/` | 16 面，兩行字的版本 |
 | `小晴的小鴨/`、`小熊的紅雨傘/`、`小芽的鞋子/` | 早期版本和沒做完的稿 |
