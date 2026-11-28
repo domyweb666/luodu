@@ -1,0 +1,48 @@
+{
+  "title": "小雲回家",
+  "orientation": "landscape",
+  "font": {"path": "C:/Users/fcharlie/AppData/Local/Microsoft/Windows/Fonts/SourceHanSansTC-Bold.otf", "index": 0},
+  "body_pt": 40,
+  "title_pt": 56,
+  "text_zone_mm": 42,
+  "zhuyin": {
+    "小": "ㄒㄧㄠˇ", "雲": "ㄩㄣˊ", "回": "ㄏㄨㄟˊ", "家": "ㄐㄧㄚ",
+    "從": "ㄘㄨㄥˊ", "前": "ㄑㄧㄢˊ", "天": "ㄊㄧㄢ", "上": "ㄕㄤˋ", "有": "ㄧㄡˇ", "朵": "ㄉㄨㄛˇ",
+    "飄": "ㄆㄧㄠ", "啊": "˙ㄚ", "咦": "ㄧˊ", "去": "ㄑㄩˋ", "哪": "ㄋㄚˇ", "了": "˙ㄌㄜ",
+    "掉": "ㄉㄧㄠˋ", "進": "ㄐㄧㄣˋ", "森": "ㄙㄣ", "林": "ㄌㄧㄣˊ", "嗚": "ㄨ",
+    "鹿": "ㄌㄨˋ", "跳": "ㄊㄧㄠˋ", "笑": "ㄒㄧㄠˋ", "嗎": "˙ㄇㄚ",
+    "沒": "ㄇㄟˊ", "還": "ㄏㄞˊ", "在": "ㄗㄞˋ", "哭": "ㄎㄨ", "滴": "ㄉㄧ", "答": "ㄉㄚ",
+    "松": "ㄙㄨㄥ", "鼠": "ㄕㄨˇ", "轉": "ㄓㄨㄢˋ", "圈": "ㄑㄩㄢ",
+    "青": "ㄑㄧㄥ", "蛙": "ㄨㄚ", "扮": "ㄅㄢˋ", "鬼": "ㄍㄨㄟˇ", "臉": "ㄌㄧㄢˇ",
+    "象": "ㄒㄧㄤˋ", "抱": "ㄅㄠˋ", "你": "ㄋㄧˇ", "想": "ㄒㄧㄤˇ", "媽": "ㄇㄚ", "媽媽": "ㄇㄚ ˙ㄇㄚ",
+    "點": "ㄉㄧㄢˇ", "頭": "ㄊㄡˊ",
+    "一": "ㄧ", "起": "ㄑㄧˇ", "吹": "ㄔㄨㄟ", "二": "ㄦˋ", "三": "ㄙㄢ", "呼": "ㄏㄨ",
+    "看": "ㄎㄢˋ", "彩": "ㄘㄞˇ", "虹": "ㄏㄨㄥˊ"
+  },
+  "faces": [
+    {"role": "cover", "image": "img/00_cover.png", "text": "小雲回家"},
+    {"role": "story", "page": 1, "image": "img/p1.png", "text": "從前從前。天上有朵小雲。", "prompt": "「小雲在哪裡？」"},
+    {"role": "story", "page": 2, "image": "img/p2.png", "text": "小雲飄啊飄。咦，去哪了？", "reveal_next": true, "prompt": "「小雲去哪裡了？」"},
+    {"role": "story", "page": 3, "image": "img/p3.png", "text": "掉進森林了！嗚嗚嗚。"},
+    {"role": "story", "page": 4, "image": "img/p4.png", "text": "小鹿跳跳跳。小雲笑了嗎？", "reveal_next": true, "prompt": "「小雲笑了嗎？」"},
+    {"role": "story", "page": 5, "image": "img/p5.png", "text": "沒有，還在哭。滴答，滴答。"},
+    {"role": "story", "page": 6, "image": "img/p6.png", "text": "小松鼠轉圈圈。小雲笑了嗎？", "reveal_next": true},
+    {"role": "story", "page": 7, "image": "img/p7.png", "text": "沒有，還在哭。滴答，滴答。", "prompt": "停一下，等她接「還在哭」"},
+    {"role": "story", "page": 8, "image": "img/p8.png", "text": "小青蛙扮鬼臉。小雲笑了嗎？", "reveal_next": true},
+    {"role": "story", "page": 9, "image": "img/p9.png", "text": "沒有，還在哭。滴答，滴答。", "prompt": "「小雲為什麼哭？」"},
+    {"role": "story", "page": 10, "image": "img/p10.png", "text": "小象抱抱小雲。你想媽媽嗎？", "reveal_next": true},
+    {"role": "story", "page": 11, "image": "img/p11.png", "text": "小雲點點頭。媽媽在天上。", "prompt": "「雲媽媽在哪裡？」"},
+    {"role": "story", "page": 12, "image": "img/p12.png", "text": "一起吹！一、二、三，呼——", "prompt": "「我們一起吹！」"},
+    {"role": "story", "page": 13, "image": "img/p13.png", "text": "小雲回家了。看，彩虹！", "prompt": "「彩虹有什麼顏色？」"},
+    {"role": "adult", "heading": "給念書的大人", "paragraphs": [
+      "等：念到「小雲笑了嗎？」手按住書頁，停三秒，讓她猜。",
+      "接：她說什麼都先重複一次。",
+      "加：在她的話後面多加一點點（「哭哭！」→「對，小雲在哭，掉眼淚」）。",
+      "誇：誇她做的事（「你記得小雲還在哭」），不誇她聰明。",
+      "再：她說「再一次」就再念一次。",
+      "第一次從頭念到尾，第三次起在「還在哭」停下來，讓她接。",
+      "她難過的時候，可以學小象問她：「你想要什麼？」"
+    ]},
+    {"role": "back", "image": "img/99_back.png"}
+  ]
+}

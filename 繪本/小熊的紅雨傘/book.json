@@ -1,0 +1,44 @@
+{
+  "title": "小熊的紅雨傘",
+  "orientation": "landscape",
+  "font": {"path": "C:/Users/fcharlie/AppData/Local/Microsoft/Windows/Fonts/SourceHanSansTC-Bold.otf", "index": 0},
+  "body_pt": 40,
+  "title_pt": 56,
+  "text_zone_mm": 38,
+  "zhuyin": {
+    "從": "ㄘㄨㄥˊ", "前": "ㄑㄧㄢˊ", "森": "ㄙㄣ", "林": "ㄌㄧㄣˊ", "下": "ㄒㄧㄚˋ", "雨": "ㄩˇ", "了": "˙ㄌㄜ",
+    "小": "ㄒㄧㄠˇ", "熊": "ㄒㄩㄥˊ", "撐": "ㄔㄥ", "紅": "ㄏㄨㄥˊ", "傘": "ㄙㄢˇ", "的": "˙ㄉㄜ",
+    "咦": "ㄧˊ", "那": "ㄋㄚˋ", "是": "ㄕˋ", "誰": "ㄕㄟˊ", "兔": "ㄊㄨˋ", "一": "ㄧ", "起": "ㄑㄧˇ", "吧": "˙ㄅㄚ",
+    "咻": "ㄒㄧㄡ", "變": "ㄅㄧㄢˋ", "大": "ㄉㄚˋ", "還": "ㄏㄞˊ", "有": "ㄧㄡˇ", "又": "ㄧㄡˋ",
+    "貓": "ㄇㄠ", "豬": "ㄓㄨ", "好": "ㄏㄠˇ", "呼": "ㄏㄨ", "風": "ㄈㄥ", "飛": "ㄈㄟ", "來": "ㄌㄞˊ",
+    "過": "ㄍㄨㄛˋ", "樹": "ㄕㄨˋ", "河": "ㄏㄜˊ", "到": "ㄉㄠˋ", "彩": "ㄘㄞˇ", "虹": "ㄏㄨㄥˊ", "上": "ㄕㄤˋ",
+    "滑": "ㄏㄨㄚˊ", "回": "ㄏㄨㄟˊ", "家": "ㄐㄧㄚ", "囉": "˙ㄌㄨㄛ", "你": "ㄋㄧˇ",
+    "謝謝": "ㄒㄧㄝˋ ˙ㄒㄧㄝ"
+  },
+  "faces": [
+    {"role": "cover", "image": "img/00_cover.png", "text": "小熊的紅雨傘"},
+    {"role": "story", "page": 1, "image": "img/p1.png", "text": "從前從前。森林下雨了。", "prompt": "「雨滴怎麼叫？滴答滴答」"},
+    {"role": "story", "page": 2, "image": "img/p2.png", "text": "小熊撐紅雨傘。咦，那是誰？", "reveal_next": true, "prompt": "「長長的耳朵，是誰？」"},
+    {"role": "story", "page": 3, "image": "img/p3.png", "text": "是小兔！一起撐吧！"},
+    {"role": "story", "page": 4, "image": "img/p4.png", "text": "咻！雨傘變大了。還有誰？", "reveal_next": true, "prompt": "「橘色的尾巴，是誰？」"},
+    {"role": "story", "page": 5, "image": "img/p5.png", "text": "是小貓！一起撐吧！"},
+    {"role": "story", "page": 6, "image": "img/p6.png", "text": "咻！雨傘又變大了。還有誰？", "reveal_next": true, "prompt": "「捲捲的尾巴，是誰？」"},
+    {"role": "story", "page": 7, "image": "img/p7.png", "text": "是小豬！一起撐吧！", "prompt": "停下來，讓她說「一起撐吧」"},
+    {"role": "story", "page": 8, "image": "img/p8.png", "text": "雨傘好大好大。呼，起風了！", "reveal_next": true, "prompt": "「風來了，會怎樣？」"},
+    {"role": "story", "page": 9, "image": "img/p9.png", "text": "雨傘飛起來了！"},
+    {"role": "story", "page": 10, "image": "img/p10.png", "text": "飛過大樹。飛過小河……", "reveal_next": true, "prompt": "「要飛去哪裡？」"},
+    {"role": "story", "page": 11, "image": "img/p11.png", "text": "飛到彩虹上！", "prompt": "「彩虹有什麼顏色？」"},
+    {"role": "story", "page": 12, "image": "img/p12.png", "text": "咻——滑下來。回家囉！"},
+    {"role": "story", "page": 13, "image": "img/p13.png", "text": "謝謝你，小熊！", "prompt": "「你也會跟朋友一起用嗎？」"},
+    {"role": "adult", "heading": "給念書的大人", "paragraphs": [
+      "等：念到「咦，那是誰？」手按住書頁，停三秒，讓她猜。",
+      "接：她說什麼都先重複一次。",
+      "加：在她的話後面多加一點點（「兔子！」→「對，耳朵長長的小兔」）。",
+      "誇：誇她做的事（「你記得雨傘會變大」），不誇她聰明。",
+      "再：她說「再一次」就再念一次。",
+      "第一次從頭念到尾，第三次起在「一起撐吧」和「雨傘變大了」停下來，讓她接。",
+      "下雨天帶她撐傘出門，問她：「我們的傘會變大嗎？」"
+    ]},
+    {"role": "back", "image": "img/99_back.png"}
+  ]
+}

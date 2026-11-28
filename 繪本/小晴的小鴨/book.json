@@ -1,0 +1,25 @@
+{
+  "title": "小晴的小鴨",
+  "orientation": "landscape",
+  "font": {"path": "C:/Windows/Fonts/msjhbd.ttc", "index": 0},
+  "faces": [
+    {"role": "cover", "image": "img/00_cover.png", "text": "小晴的小鴨"},
+    {"role": "photo", "image": "img/01_photo.png", "text": "這是你，這也是你。"},
+    {"role": "story", "page": 1, "image": "img/p1.png", "text": "小晴要洗澡。小鴨呢？"},
+    {"role": "story", "page": 2, "image": "img/p2.png", "text": "小鴨呢？不在籃子裡。", "prompt": "指著籃子：「這是什麼？」"},
+    {"role": "story", "page": 3, "image": "img/p3.png", "text": "小鴨呢？不在櫃子裡。"},
+    {"role": "story", "page": 4, "image": "img/p4.png", "text": "小鴨呢？不在……被子裡。"},
+    {"role": "story", "page": 5, "image": "img/p5.png", "text": "小鴨呢？", "reveal_next": true, "anchor": "right", "prompt": "「小鴨在哪裡？」讓她猜了再翻"},
+    {"role": "story", "page": 6, "image": "img/p6.png", "text": "在澡盆裡！呱呱！", "prompt": "「小鴨在做什麼？」"},
+    {"role": "adult", "heading": "給念書的大人", "paragraphs": [
+      "等：念到「不在……」停三秒，讓她接。",
+      "接：她說什麼都先重複一次。",
+      "加：在她的話後面多加一點點。",
+      "誇：誇她做的事，不誇她聰明。",
+      "再：她說「再一次」就再念一次。",
+      "第一次只念不問，第三次起開始停、開始問。",
+      "念完帶她去浴室：「你的小鴨在哪裡？去找找看！」"
+    ]},
+    {"role": "back", "image": "img/99_back.png"}
+  ]
+}

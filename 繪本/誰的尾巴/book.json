@@ -1,0 +1,106 @@
+{
+  "title": "誰的尾巴？",
+  "orientation": "landscape",
+  "font": {
+    "path": "C:/Users/fcharlie/AppData/Local/Microsoft/Windows/Fonts/SourceHanSansTC-Bold.otf",
+    "index": 0
+  },
+  "body_pt": 40,
+  "title_pt": 56,
+  "zhuyin": {
+    "誰": "ㄕㄟˊ",
+    "的": "˙ㄉㄜ",
+    "尾": "ㄨㄟˇ",
+    "巴": "˙ㄅㄚ",
+    "這": "ㄓㄜˋ",
+    "是": "ㄕˋ",
+    "小": "ㄒㄧㄠˇ",
+    "貓": "ㄇㄠ",
+    "喵": "ㄇㄧㄠ",
+    "豬": "ㄓㄨ",
+    "齁": "ㄏㄡ",
+    "兔": "ㄊㄨˋ",
+    "子": "˙ㄗ",
+    "跳": "ㄊㄧㄠˋ",
+    "草": "ㄘㄠˇ",
+    "地": "ㄉㄧˋ",
+    "上": "ㄕㄤˋ",
+    "有": "ㄧㄡˇ",
+    "什": "ㄕㄣˊ",
+    "麼": "˙ㄇㄜ"
+  },
+  "faces": [
+    {
+      "role": "cover",
+      "image": "img/00_cover.png",
+      "text": "誰的尾巴？"
+    },
+    {
+      "role": "intro",
+      "image": "img/02_intro.png",
+      "text": "草地上，有什麼？",
+      "prompt": "指一指：「這是什麼？」"
+    },
+    {
+      "role": "story",
+      "page": 1,
+      "image": "img/p1.png",
+      "text": "這是誰的尾巴？",
+      "reveal_next": true,
+      "prompt": "「長長的，是誰？」"
+    },
+    {
+      "role": "story",
+      "page": 2,
+      "image": "img/p2.png",
+      "text": "是小貓！喵～",
+      "prompt": "「小貓在做什麼？」"
+    },
+    {
+      "role": "story",
+      "page": 3,
+      "image": "img/p3.png",
+      "text": "這是誰的尾巴？",
+      "reveal_next": true,
+      "prompt": "「捲捲的，是誰？」"
+    },
+    {
+      "role": "story",
+      "page": 4,
+      "image": "img/p4.png",
+      "text": "是小豬！齁齁！"
+    },
+    {
+      "role": "story",
+      "page": 5,
+      "image": "img/p5.png",
+      "text": "這是誰的尾巴？",
+      "reveal_next": true,
+      "prompt": "「圓圓的，是誰？」"
+    },
+    {
+      "role": "story",
+      "page": 6,
+      "image": "img/p6.png",
+      "text": "是小兔子！跳跳！",
+      "prompt": "「你也有尾巴嗎？」"
+    },
+    {
+      "role": "adult",
+      "heading": "給念書的大人",
+      "paragraphs": [
+        "等：念完「這是誰的尾巴？」手按住書頁，停三秒，讓她猜。",
+        "接：她猜什麼都先重複一次，猜錯也一樣。",
+        "加：在她的話後面多加一點點（「貓！」→「對，橘色的小貓」）。",
+        "誇：誇她做的事，不誇她聰明（「你看到尾巴是捲捲的」）。",
+        "再：她說「再一次」就再念一次。",
+        "第一次直接翻開給她看，第三次起才停下來等她猜。",
+        "念完摸摸她的屁股：「你的尾巴在哪裡？」"
+      ]
+    },
+    {
+      "role": "back",
+      "image": "img/99_back.png"
+    }
+  ]
+}
