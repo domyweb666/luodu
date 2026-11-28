@@ -38,6 +38,8 @@ description: 繪本 Agent 的製作線（《兒童繪本》書 3-5 到 3-9）：
 
 **故事裡穿著或外型會變幾次，就做幾張母版**（光腳版、穿鞋版）。
 
+**產圖、放大的指令都在書的資料夾裡跑**（`cd 繪本/{書名}`），不是 repo 根目錄；Mac 把 `python` 換成 `python3`。
+
 跑 `python ai/gen.py master` 產 `ai/master.png`。
 
 **【閘門 4】停下來**：
@@ -91,7 +93,7 @@ Agent 看圖時只能報「看得到的規格項」，不能說「一致性很�
 - `faces`：照劇本面序；懸念頁加 `"reveal_next": true`；`text` 照劇本一字不改，槽位前用「……」；角落提問放 `prompt`（越短越好）
 - 倒數第二面 `adult`：等、接、加、誇、再五行（例句換成這本書的詞）＋「第一次只念不問，第三次起才停、才問」＋「去找真的」提問
 - `zhuyin` 表：逐字（或整詞）寫台灣教育部讀音，輕聲用 ˙（尾巴 ㄨㄟˇ ˙ㄅㄚ、什麼 ㄕㄣˊ ˙ㄇㄜ）。組書報告跳「沒有注音」就補
-- 客製書的真名：repo 裡一律寫代號；真名版另存 `繪本/私人/`，不 commit
+- 客製書的真名：book.json 一律寫代號。要印真名就建 `繪本/私人/{書的資料夾名}.json`：`{"replace": {"代號": "真名"}, "zhuyin": {"真名": "注音"}}`，make_book 組書時自動套用（報告最後會出現 🔒 那行），輸出的 `out/` 不進版控
 
 **排字時不准改文字。** 要改就回 3-3 改劇本，再往下走。
 
@@ -114,11 +116,12 @@ Agent 看圖時只能報「看得到的規格項」，不能說「一致性很�
 
 讀：`references/兒童繪本-印刷規格.md`
 
-**組書**（Windows PowerShell，在書的資料夾）：
-```powershell
-$env:PYTHONIOENCODING='utf-8'; python ..\tools\make_book.py book.json
+**組書**（在書的資料夾）：
 ```
-需要 `pip install -r requirements.txt`（在 `繪本/` 下）。找不到字型就照 README 安裝思源黑體 TC 版。在 claude.ai 沒有 repo 時，用本 skill 的 `scripts/make_book.py`。
+cd 繪本/{書名}
+python ../tools/make_book.py book.json
+```
+這兩行在 Windows PowerShell、Git Bash、Mac 都能跑（Mac 用 `python3`）。需要的套件在 `繪本/requirements.txt`，缺了回總管第〇節。找不到字型就照 README 安裝思源黑體 TC 版。在 claude.ai 沒有 repo 時，用本 skill 的 `scripts/make_book.py`。
 
 1. 讀 `out/檢查報告.txt`：有 ❌ 一律不送印，照訊息修（多半是懸念頁在左頁、總面數奇數、缺圖）。⚠️ 逐條問使用者要不要修（字數超標、缺注音、圖會糊）。
 2. 看 `out/檢查_翻頁預覽.png`，報出看得到的問題（臉或目標物超出紅框、字壓到目標物、懸念頁的答案被同一跨頁看到）。PDF 截圖中間出現一條橫線是檢視程式的接縫，不是檔案問題。
@@ -131,7 +134,7 @@ $env:PYTHONIOENCODING='utf-8'; python ..\tools\make_book.py book.json
 
 跟影印店怎麼說、護貝步驟、成本：印刷規格第 9、10 節。價格會過時，給數字前先查。第一版就是護貝活頁（試讀版即正式版），**還沒試讀不准建議做紙板書**。四角用圓角器修圓。PDF 不進 repo（.gitignore 已排除）。
 
-做完 → 客製書轉 `domi-picturebook-trial` 3-10，並在劇本記下送出日期。
+做完 → 轉 `domi-picturebook-trial` 3-10 試讀（一般書和客製書都要，書有沒有用只有孩子的反應知道），並在劇本記下送出日期。
 
 ---
 

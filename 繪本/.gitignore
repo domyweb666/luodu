@@ -1,7 +1,7 @@
 # 自己的 API key，不能上傳
 .env
-# 組書產出的 PDF 可用 tools/make_book.py 重新產生
-*/out/*.pdf
+# 組書產出（PDF、預覽圖、報告）可用 tools/make_book.py 重新產生；客製書的預覽圖會有真名，一律不進版控
+*/out/
 # 已淘汰的草稿圖
 */ai/raw_v1/
 */ai/raw_draft/

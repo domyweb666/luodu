@@ -5,10 +5,10 @@
 ## 用 Claude Code 的快速開始
 
 1. 按綠色的「Code」→「Download ZIP」，解壓縮。
-2. 在解壓縮出來的資料夾開 [Claude Code](https://claude.com/claude-code)（看得到 `.claude` 和 `繪本` 的那一層）。
+2. 在解壓縮出來的資料夾開 [Claude Code](https://claude.com/claude-code)（看得到 `繪本` 資料夾的那一層）。
 3. 跟 Claude 說「幫我做繪本」。
 
-第一次用時，Claude 會帶你裝好需要的東西、設定 OpenAI API key（放在 `繪本/.env`），再問孩子幾歲、誰念書給孩子聽，接著開始寫劇本。
+第一次用時，Claude 會帶你裝好需要的東西、設定產圖方式（OpenAI API key 放在 `繪本/.env`，或用 ChatGPT 帳號的 Codex），再問孩子幾歲、誰念書給孩子聽，接著開始寫劇本。
 
 完整說明、手動操作步驟、API key 申請方式：[繪本/README.md](繪本/README.md)
 

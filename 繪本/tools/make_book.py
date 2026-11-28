@@ -487,7 +487,42 @@ def make_templates(out_dir):
     print(f"版型圖已輸出到 {out_dir}")
 
 
+def apply_private(book, book_dir):
+    """客製書的真名：repo 裡的 book.json 只寫代號，真名放在 繪本/私人/{書的資料夾名}.json：
+        {"replace": {"小芽": "真名"}, "zhuyin": {"真名": "ㄓㄣ ㄇㄧㄥˊ"}}
+    組書時把文字裡的代號換成真名（圖檔路徑不換），注音表合併進去。私人/ 和 out/ 都不進版控。"""
+    path = os.path.join(os.path.dirname(book_dir), "私人", os.path.basename(book_dir) + ".json")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as fh:
+        priv = json.load(fh)
+    rep = priv.get("replace", {})
+
+    def sub(v, key=None):
+        if isinstance(v, str):
+            if key == "image":
+                return v
+            for a, b in rep.items():
+                v = v.replace(a, b)
+            return v
+        if isinstance(v, list):
+            return [sub(x) for x in v]
+        if isinstance(v, dict):
+            return {k: (x if k in ("zhuyin", "font", "font_title") else sub(x, k)) for k, x in v.items()}
+        return v
+
+    for k in ("title", "faces"):
+        if k in book:
+            book[k] = sub(book[k], k)
+    book.setdefault("zhuyin", {}).update(priv.get("zhuyin", {}))
+    return f"🔒 已套用私人替換（{path}）：這次輸出的 PDF 和預覽圖有真名，只留在這台電腦，不要上傳。"
+
+
 def main():
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
     if len(sys.argv) >= 2 and sys.argv[1] == "--templates":
         out = sys.argv[2] if len(sys.argv) > 2 else "templates"
         for o in ("landscape", "portrait"):
@@ -501,6 +536,7 @@ def main():
     book_dir = os.path.dirname(os.path.abspath(cfg_path))
     with open(cfg_path, encoding="utf-8") as fh:
         book = json.load(fh)
+    private_note = apply_private(book, book_dir)
     set_orientation(book.get("orientation", ORIENTATION))
     global BODY_PT, TITLE_PT, ZHUYIN, TEXT_ZONE_H_MM, MAX_CHARS
     TEXT_ZONE_H_MM = book.get("text_zone_mm", TEXT_ZONE_H_MM)
@@ -525,6 +561,8 @@ def main():
     with open(os.path.join(out_dir, "檢查報告.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(report) + "\n")
     print("\n".join(report))
+    if private_note:
+        print("\n" + private_note)
     print(f"\n輸出：{out_dir}")
     if any(w.startswith("❌") for w in warnings):
         sys.exit(2)

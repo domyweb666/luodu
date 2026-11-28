@@ -1,6 +1,6 @@
 # 蘿蔔小孩繪本
 
-給 2 歲小孩的自製繪本工具。寫好劇本，用 AI 畫圖，腳本把字和注音排上去，輸出影印店可以直接印的 PDF。印出來裁成 A5、護貝、打洞串活頁環，就是一本翻不爛的書。
+給 2 到 5 歲孩子的自製繪本工具（範本是 2 歲版）。寫好劇本，用 AI 畫圖，腳本把字和注音排上去，輸出影印店可以直接印的 PDF。印出來裁成 A5、護貝、打洞串活頁環，就是一本翻不爛的書。
 
 這個資料夾裡有五本我做過的書，《誰的尾巴？》是目前定版的範本，做新書就複製它來改。
 
@@ -9,24 +9,24 @@
 有 [Claude Code](https://claude.com/claude-code) 的話，不用看下面的手動步驟，Claude 會帶你做。
 
 1. **下載這個 repo**：在 GitHub 頁面按綠色的「Code」→「Download ZIP」，解壓縮到你找得到的地方。會用 git 的話，`git clone` 也可以。
-2. **在下載的資料夾開 Claude Code**：要開在最外層、看得到 `.claude` 和 `繪本` 兩個資料夾的那一層，繪本 skill 才會自動載入。
+2. **在下載的資料夾開 Claude Code**：要開在最外層、看得到 `繪本` 資料夾的那一層（同一層還有一個 `.claude` 資料夾，Mac 預設會隱藏它，看不到沒關係），繪本 skill 才會自動載入。
 3. **跟 Claude 說「幫我做繪本」**。
 
 第一次用時，Claude 會先檢查電腦缺什麼，帶你補齊：
 
 - 裝 Python 套件，提醒你裝思源黑體
 - 問你幾個問題：怎麼稱呼你、孩子在書裡叫什麼、幾歲、誰念書給孩子聽。答案存成 `繪本/我的設定.md`，只留在你的電腦
-- 選產圖方式。用 OpenAI API 的話，Claude 會幫你建好 `繪本/.env`、打開記事本，你把 API key 貼在 `OPENAI_API_KEY=` 後面存檔就好（申請方式見下面「設定 API key」）
+- 選產圖方式：OpenAI API（照張數付費，設定最簡單）或 Codex CLI（用 ChatGPT 帳號，要另外裝 Node.js 和 Codex）。用 OpenAI API 的話，Claude 會幫你建好 `繪本/.env`、打開記事本，你把 API key 貼在 `OPENAI_API_KEY=` 後面存檔就好（申請方式見下面「設定 API key」）
 
 設定好之後，一本書大概是這樣進行：Claude 先跟你確認孩子的程度，寫劇本給你看。你點頭才開始產圖，產角色母版給你看，你點頭才產每一頁，最後組成 PDF。每一關都要你確認，因為產圖要花錢，劇本改兩次就白花好幾張圖。
 
 ## 你需要準備
 
-（以下是不用 Claude Code、自己手動操作的說明。）
+（以下是不用 Claude Code、自己手動操作的說明。指令都在 `繪本` 資料夾裡跑；Mac 把 `python` 換成 `python3`。）
 
 1. **Python 3.10 以上**，再裝兩個套件：
    ```powershell
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 2. **字型**：思源黑體繁體版 Bold（`SourceHanSansTC-Bold.otf`）。到 [Adobe 的下載頁](https://github.com/adobe-fonts/source-han-sans/releases) 下載 TC 版裝進電腦，或直接把字型檔放進這裡的 `fonts/` 資料夾（自己建）。
 3. **畫圖用的帳號**，二選一：
@@ -79,7 +79,7 @@
 7. **改 `book.json`**：每一面的文字、注音對照表。書裡出現沒寫注音的字，組書時會跳警告。
 8. **組書**：
    ```powershell
-   $env:PYTHONIOENCODING='utf-8'; python ..\tools\make_book.py book.json
+   python ../tools/make_book.py book.json
    ```
 9. **檢查**：先看 `out/檢查_翻頁預覽.png`，確認懸念頁在右邊、字沒壓到角色，再打開 PDF 看字和注音。
 

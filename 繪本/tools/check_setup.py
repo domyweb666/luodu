@@ -4,7 +4,9 @@
 用法（在 repo 根目錄或 繪本/ 裡都可以）：
     python 繪本/tools/check_setup.py               # 只檢查，告訴你缺什麼
     python 繪本/tools/check_setup.py --init-env    # 沒有 .env 就從 .env.example 複製一份
+    python 繪本/tools/check_setup.py --open-env    # 用系統的文字編輯器打開 .env（不會卡住終端機）
     python 繪本/tools/check_setup.py --test-image  # 產一張低畫質測試圖，確認 API key 能用（會花一點錢）
+Mac 上把 python 換成 python3。
 
 只讀不改，除了 --init-env 會建立 .env、--test-image 會在 繪本/_測試圖/ 存一張圖。
 不會印出完整的 API key。
@@ -12,6 +14,7 @@
 import importlib.util
 import os
 import shutil
+import subprocess
 import sys
 
 try:
@@ -37,7 +40,7 @@ def bad(msg, fix):
 
 def check_python():
     v = sys.version_info
-    if v < (3, 9):
+    if v < (3, 10):
         bad(f"Python 版本 {v.major}.{v.minor} 太舊", "到 https://www.python.org/downloads/ 安裝 3.10 以上")
     else:
         ok(f"Python {v.major}.{v.minor}")
@@ -98,12 +101,31 @@ def check_env(init):
     print("🎨 產圖方式：", imagegen.describe())
     if backend == "codex":
         exe = shutil.which("codex.cmd") or shutil.which("codex")
-        if exe:
-            ok("找得到 Codex CLI（記得先用 ChatGPT 帳號登入：codex login）")
+        if exe and os.path.exists(os.path.join(os.path.expanduser("~"), ".codex", "auth.json")):
+            ok("找得到 Codex CLI，也已經登入")
+        elif exe:
+            bad("找得到 Codex CLI，但還沒登入", "執行 codex login，用 ChatGPT 帳號登入")
         else:
             bad("沒有 API key，也找不到 Codex CLI，現在沒辦法產圖",
                 f"二選一：在 {env} 填 OPENAI_API_KEY，或安裝 Codex CLI 並登入")
     return imagegen
+
+
+def open_env():
+    env = os.path.join(ROOT, ".env")
+    if not os.path.exists(env):
+        print("ℹ️  還沒有 .env，先加 --init-env 建立")
+        return
+    try:
+        if sys.platform.startswith("win"):
+            os.startfile(env)  # 用預設程式（記事本）打開，不會卡住
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", "-e", env])
+        else:
+            subprocess.Popen(["xdg-open", env])
+        print("📝 已打開", env, "：把 key 貼在 OPENAI_API_KEY= 後面，存檔關掉")
+    except Exception as e:
+        print("⚠️  打不開編輯器（", e, "），請自己用記事本或文字編輯打開：", env)
 
 
 def test_image(imagegen):
@@ -129,6 +151,8 @@ def main():
     check_font(pk)
     check_settings()
     ig = check_env("--init-env" in args)
+    if "--open-env" in args:
+        open_env()
     if "--test-image" in args:
         test_image(ig)
     print("──")

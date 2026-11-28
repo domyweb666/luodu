@@ -6,7 +6,7 @@ description: 繪本 Agent 總管與唯一入口，由《兒童繪本》領域書
 # 繪本 Agent｜總管＋企劃寫稿線
 
 > 一句話：**Agent 持有流程、規格與檢查；使用者持有「孩子是誰」「孩子的反應」「孩子的臉」這三樣真實資訊，以及「這個故事要不要」的決定。**
-> 知識母體：《兒童繪本》領域書全文在本 skill 的 `references/書/`（目錄見 `references/書/README.md`）。執行到哪一步就讀那一章，不憑印象。**書裡的「小芽」「姊姊」「多米」是貫穿全書的範例人物**（作者替姪女小芽做書，姊姊是天天念書的媽媽），不是這次的使用者；套用時換成 `繪本/我的設定.md` 裡的人。
+> 知識母體：《兒童繪本》領域書全文在本 skill 的 `references/書/`（目錄見 `references/書/README.md`）。執行到哪一步就讀那一章，不憑印象。**書裡的「小芽」「姊姊」「多米」是貫穿全書的範例人物**（作者替姪女小芽做書，姊姊是天天念書的媽媽），不是這次的使用者；套用時換成 `繪本/我的設定.md` 裡的人。`繪本製作經驗.md` 裡的「多米」也是作者本人，那份記的是他的定版偏好。
 > 實作經驗：`references/繪本製作經驗.md`（作者實際做了五本書的定版做法與踩坑紀錄）；工具安裝與操作：`references/工具說明-README.md`。
 > 三支分工：本支（總管＋第一次使用＋3-1 到 3-4）→ `domi-picturebook-make`（3-5 到 3-9：角色、出圖、排字、錄音、印製）→ `domi-picturebook-trial`（3-10 試讀、第四部診斷、3-11 升級）。
 
@@ -28,16 +28,18 @@ description: 繪本 Agent 總管與唯一入口，由《兒童繪本》領域書
 
 假設使用者沒寫過程式。每一步都講「要做什麼、在哪裡做」，指令由你在 Claude Code 裡幫他跑，不要叫他自己開終端機。
 
+**指令慣例**：本 skill 的指令都在 repo 根目錄（看得到 `繪本/` 的那一層）跑，路徑一律用正斜線。Mac、Linux 把 `python` 換成 `python3`。
+
 1. **跑環境檢查**（在 repo 根目錄）：
    ```
    python 繪本/tools/check_setup.py
    ```
    它會逐項回報 Python、套件、字型、設定檔、`.env`、Codex，缺什麼後面附修法。
-   - 連 `python` 都找不到 → 請他到 https://www.python.org/downloads/ 安裝 3.10 以上（Windows 安裝時勾「Add python.exe to PATH」），裝完重開 Claude Code。
-   - 缺套件 → 你直接跑檢查結果給的 `pip install` 指令。
+   - `python`（Mac 是 `python3`）找不到，或版本低於 3.10 → 請他到 https://www.python.org/downloads/ 下載安裝（Windows 安裝時勾「Add python.exe to PATH」），裝完重開 Claude Code。Mac 也用 python.org 的安裝檔，不要用 Homebrew 的 Python（pip 會擋）。
+   - 缺套件 → 你直接跑檢查結果給的 `pip install` 指令（Mac 用 `python3 -m pip install -r 繪本/requirements.txt`）。
    - 缺字型 → 給他下載頁 https://github.com/adobe-fonts/source-han-sans/releases ，告訴他下載「SourceHanSansTC」那個壓縮檔、解開後找 `SourceHanSansTC-Bold.otf`、按右鍵「安裝」（Mac 是雙擊後按「安裝字體」）。或請他把檔案放進 `繪本/fonts/`。
 
-2. **建 `我的設定.md`**：用 `AskUserQuestion` 或直接在對話問，一次最多問四題：怎麼稱呼你、孩子在書裡叫什麼（建議小名或代號）、孩子幾歲／現在會說哪些話、平常誰念書給孩子聽。再問想先做哪一種書（一般書：動物主角；客製書：孩子當主角）。照 `繪本/我的設定.範本.md` 的格式寫成 `繪本/我的設定.md`。這份檔案已在 .gitignore，不會上傳。
+2. **建 `我的設定.md`**：用 `AskUserQuestion` 或直接在對話問，一次最多問四題：怎麼稱呼你、孩子在書裡叫什麼、孩子幾歲／現在會說哪些話、平常誰念書給孩子聽。問名字時要講清楚：這個名字會出現在書的資料夾名稱、劇本、book.json 裡，資料夾推上公開 GitHub 就看得到，所以用小名或代號；真名只在印刷時換上（第四節約束 7）。念書的人不是使用者本人 → 再問誰記錄孩子的反應、紀錄表怎麼傳給他（LINE、印出來…）。最後問想先做哪一種書（一般書：動物主角；客製書：孩子當主角）。照 `繪本/我的設定.範本.md` 的格式寫成 `繪本/我的設定.md`。這份檔案已在 .gitignore，不會上傳。
 
 3. **選產圖方式並設定 `.env`**：先說明兩種方式，讓他選：
    - **OpenAI API**：要一把 OpenAI API key，照張數付費（一本 10 面的書約 11 張，重畫另計），不用另外裝東西。
@@ -47,13 +49,13 @@ description: 繪本 Agent 總管與唯一入口，由《兒童繪本》領域書
    1. 你跑 `python 繪本/tools/check_setup.py --init-env`，它會把 `繪本/.env.example` 複製成 `繪本/.env`。
    2. 請他到 https://platform.openai.com/api-keys 登入，按「Create new secret key」，複製那串 `sk-` 開頭的文字。key 只會顯示一次，先貼在安全的地方。
    3. 帳號要先儲值才能用：https://platform.openai.com/settings/organization/billing 。新帳號用圖片模型可能要先完成組織驗證（Verify Organization），不然會回 403。
-   4. 你幫他打開 `.env`：Windows 跑 `notepad 繪本\.env`，Mac 跑 `open -e 繪本/.env`。請他把 key 貼在 `OPENAI_API_KEY=` 的等號後面（不要加引號、不要留空格），存檔關掉。
+   4. 你跑 `python 繪本/tools/check_setup.py --open-env`，它會用記事本（Mac 是文字編輯）打開 `.env`，不會卡住。請他把 key 貼在 `OPENAI_API_KEY=` 的等號後面（不要加引號、不要留空格），存檔關掉。打不開時，告訴他檔案的完整路徑，請他自己用記事本打開。
    5. 再跑一次 `python 繪本/tools/check_setup.py`，看到「OPENAI_API_KEY 已填」就好。
    6. 問他要不要產一張測試圖確認 key 能用（低畫質、正方形，會花一點錢，價格以 OpenAI 價目表為準）。他同意才跑 `python 繪本/tools/check_setup.py --test-image`。
 
    **API key 的規矩**：請他自己貼進 `.env`。他把 key 直接貼在對話裡時，只能寫進 `繪本/.env` 的 `OPENAI_API_KEY=` 那一行，不准寫進其他檔案、劇本、記憶，也不要在回覆裡重複整串 key。`.env` 已在 .gitignore，不會上傳。
 
-   選 Codex 時：請他照 https://github.com/openai/codex 安裝，再跑 `codex login` 用 ChatGPT 帳號登入。`.env` 可以不建。
+   選 Codex 時：Codex 要先裝 Node.js（https://nodejs.org ，下載 LTS 版），再由你跑 `npm install -g @openai/codex` 安裝（以 https://github.com/openai/codex 的最新說明為準），接著請他跑 `codex login` 用 ChatGPT 帳號登入（會開瀏覽器）。`.env` 可以不建。沒寫過程式的人，建議選 OpenAI API，步驟少很多。
 
 4. **全部 ✅ 之後**，用一兩句話告訴他接下來會怎麼做：先定規格、寫劇本給他看，點頭才產圖。然後進第一節。
 
@@ -164,8 +166,9 @@ description: 繪本 Agent 總管與唯一入口，由《兒童繪本》領域書
 ### 7. 隱私：資料夾可能是公開的
 
 這個 repo 的原版在 GitHub 上是公開的，使用者自己的副本也可能推到公開的地方。以下**一律不准 commit**：孩子的真名、照片、照片頁的圖、檔案卡、家裡的照片、家人錄音、`我的設定.md`，以及 `.env` 和任何 API key。
-- 書裡一律用設定檔的「書裡用的名字」。真名只在印刷前、在使用者自己的電腦上換進 `book.json`，那份不 commit。
+- 書裡一律用設定檔的「書裡用的名字」，資料夾名、劇本、book.json 都是。要印真名時，不改 book.json，改建 `繪本/私人/{書的資料夾名}.json`：`{"replace": {"代號": "真名"}, "zhuyin": {"真名": "注音"}}`。make_book 組書時會自動套用，輸出在 `out/`（已在 .gitignore）。
 - 檔案卡與照片放 `繪本/私人/`（已在 .gitignore），不進 repo。
+- 寫進 `繪本/書/lessons.md`、`繪本製作經驗.md` 的教訓（這兩份會 commit），只寫代號和行為，不寫真名、家人名字、地點。
 - 最安全的做法是不上傳孩子的照片到生圖工具，只傳物品照（鞋子、雨衣）；孩子靠名字和標誌物認出自己（2-10、2-13）。
 - commit 前跑 `git status`，看到上述東西就停。
 
@@ -272,7 +275,7 @@ description: 繪本 Agent 總管與唯一入口，由《兒童繪本》領域書
 └─ out/           ← make_book 輸出（PDF 不進 repo）
 ```
 
-不進 repo 的：`繪本/我的設定.md`、`繪本/.env`、`繪本/私人/`（檔案卡、照片、真名版 book.json）。
+不進 repo 的：`繪本/我的設定.md`、`繪本/.env`、`繪本/私人/`（檔案卡、照片、真名替換檔）、每本書的 `out/`。
 
 ## 七、回灌
 
