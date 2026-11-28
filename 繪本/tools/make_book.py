@@ -74,8 +74,40 @@ def boxes(face_no):
     return trim, safe, text
 
 
+def font_dirs():
+    """常見的字型資料夾：專案的 fonts/、Windows 系統與使用者字型、macOS、Linux。"""
+    home = os.path.expanduser("~")
+    dirs = [os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts"),
+            os.path.join(os.environ.get("LOCALAPPDATA", ""), "Microsoft", "Windows", "Fonts"),
+            os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts"),
+            os.path.join(home, "Library", "Fonts"), "/Library/Fonts", "/System/Library/Fonts",
+            os.path.join(home, ".fonts"), os.path.join(home, ".local", "share", "fonts"), "/usr/share/fonts"]
+    return [d for d in dirs if d and os.path.isdir(d)]
+
+
+_FONT_CACHE = {}
+
+
+def resolve_font(path):
+    """book.json 的字型可以只寫檔名（例如 SourceHanSansTC-Bold.otf），會到常見字型資料夾找。
+    寫完整路徑但這台電腦沒有，也會改用檔名去找，讓書在別人電腦上也能組。"""
+    if os.path.exists(path):
+        return path
+    if path in _FONT_CACHE:
+        return _FONT_CACHE[path]
+    name = os.path.basename(path.replace("\\", "/")).lower()
+    for d in font_dirs():
+        for root, _, files in os.walk(d):
+            for f in files:
+                if f.lower() == name:
+                    _FONT_CACHE[path] = os.path.join(root, f)
+                    return _FONT_CACHE[path]
+    sys.exit(f"找不到字型 {os.path.basename(path)}。請先安裝這個字型，或把字型檔放進專案的 fonts/ 資料夾。"
+             f"（思源黑體下載：https://github.com/adobe-fonts/source-han-sans/releases ，選 TC 繁體版）")
+
+
 def load_font(cfg, pt):
-    return ImageFont.truetype(cfg["path"], round(pt / 72 * DPI), index=cfg.get("index", 0))
+    return ImageFont.truetype(resolve_font(cfg["path"]), round(pt / 72 * DPI), index=cfg.get("index", 0))
 
 
 def count_chars(sentence):

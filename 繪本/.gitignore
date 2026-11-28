@@ -1,3 +1,5 @@
+# 自己的 API key，不能上傳
+.env
 # 組書產出的 PDF 可用 tools/make_book.py 重新產生
 */out/*.pdf
 # 已淘汰的草稿圖
@@ -6,4 +8,5 @@
 */ai/raw_舊/
 *.bak
 __pycache__/
-.env
+# 蘿讀 app 本身（另一個分支）
+luodu/

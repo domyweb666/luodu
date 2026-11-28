@@ -1,7 +1,7 @@
 {
   "title": "小雲回家",
   "orientation": "landscape",
-  "font": {"path": "C:/Users/fcharlie/AppData/Local/Microsoft/Windows/Fonts/SourceHanSansTC-Bold.otf", "index": 0},
+  "font": {"path": "SourceHanSansTC-Bold.otf", "index": 0},
   "body_pt": 40,
   "title_pt": 56,
   "text_zone_mm": 42,

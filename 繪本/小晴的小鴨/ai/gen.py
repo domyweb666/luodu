@@ -1,11 +1,12 @@
-"""用 Codex CLI 產《小晴的小鴨》內頁圖。用法：python ai/gen.py [檔名 ...]（不給就全部）"""
+"""產《小晴的小鴨》內頁圖。用法：python ai/gen.py [檔名 ...]（不給就全部）"""
 import os
-import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOOK = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools"))
+import imagegen  # noqa: E402  共用產圖模組，API / Codex 在 .env 切換
 
 STYLE = ("Soft children's picture book illustration for a 2-year-old. Gentle gouache and colored-pencil texture, "
          "warm pastel palette, rounded friendly shapes, clean and uncluttered. Objects drawn realistic and easy to "
@@ -63,20 +64,12 @@ COVER_LAYOUT = ("Horizontal children's picture book cover, landscape 3:2. Full-b
 def run(name):
     side, scene, *kind = PAGES[name]
     layout = COVER_LAYOUT if kind else LAYOUT
-    out = f"ai/raw/{name}.png"
-    prompt = (f"Use your image generation tool to create ONE image, landscape 3:2 (1536x1024), using the attached image "
-              f"only as the character reference. Then copy the generated PNG file to {out} in the current directory. "
-              f"Do nothing else.\n\nScene: {scene}\n{CHAR}\n{DUCK}\nStyle: {STYLE}\nLayout: {layout} {side}")
-    r = subprocess.run(["codex.cmd", "exec", "--skip-git-repo-check", "-m", "gpt-5.6-terra", "-s", "workspace-write",
-                        "-C", BOOK, "--image=" + os.path.join(HERE, "master.png")],
-                       cwd=BOOK, input=prompt, capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", timeout=900)
-    ok = os.path.exists(os.path.join(BOOK, out))
-    print(("OK  " if ok else "FAIL"), name, "" if ok else r.stdout[-800:] + r.stderr[-800:], flush=True)
-    return ok
+    prompt = f"Scene: {scene}\n{CHAR}\n{DUCK}\nStyle: {STYLE}\nLayout: {layout} {side}"
+    return imagegen.generate(prompt, f"ai/raw/{name}.png", [os.path.join(HERE, "master.png")], cwd=BOOK)
 
 
 if __name__ == "__main__":
+    print("產圖方式：", imagegen.describe(), flush=True)
     names = sys.argv[1:] or list(PAGES)
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(run, names))

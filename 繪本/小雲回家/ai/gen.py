@@ -1,15 +1,15 @@
-"""用 Codex CLI 產《小雲回家》的圖。
+"""產《小雲回家》的圖。
 用法：python ai/gen.py master        → 先產角色母版 ai/master.png
       python ai/gen.py [檔名 ...]     → 產內頁（不給就全部），輸出到 ai/raw/
 """
 import os
-import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOOK = os.path.dirname(HERE)
-MODEL = "gpt-5.6-terra"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools"))
+import imagegen  # noqa: E402  共用產圖模組，API / Codex 在 .env 切換
 
 STYLE = ("Soft fairy-tale children's picture book illustration for a 2-year-old. Gentle gouache and colored-pencil "
          "texture, warm pastel palette, rounded friendly shapes, clean and uncluttered, a little magical glow. "
@@ -84,18 +84,7 @@ MASTER = ("Character reference sheet for a children's picture book, landscape 3:
 
 
 def codex(prompt, out, ref=None):
-    full = (f"Use your image generation tool to create ONE image, landscape 3:2 (1536x1024)"
-            f"{', using the attached image only as the character reference' if ref else ''}. "
-            f"Then copy the generated PNG file to {out} in the current directory. Do nothing else.\n\n{prompt}")
-    args = ["codex.cmd", "exec", "--skip-git-repo-check", "-m", MODEL, "-s", "workspace-write", "-C", BOOK]
-    if ref:
-        args.append("--image=" + os.path.join(HERE, ref))
-    r = subprocess.run(args, cwd=BOOK, input=full, capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", timeout=900)
-    ok = os.path.exists(os.path.join(BOOK, out))
-    err = [l for l in (r.stdout + r.stderr).splitlines() if "ERROR" in l][-1:] if not ok else []
-    print(("OK  " if ok else "FAIL"), out, *err, flush=True)
-    return ok
+    return imagegen.generate(prompt, out, [os.path.join(HERE, ref)] if ref else [], cwd=BOOK)
 
 
 def page(name):
@@ -105,6 +94,7 @@ def page(name):
 
 
 if __name__ == "__main__":
+    print("產圖方式：", imagegen.describe(), flush=True)
     os.makedirs(os.path.join(HERE, "raw"), exist_ok=True)
     if sys.argv[1:] == ["master"]:
         codex(MASTER, "ai/master.png")

@@ -2,7 +2,7 @@
   "title": "誰的尾巴？",
   "orientation": "landscape",
   "font": {
-    "path": "C:/Users/fcharlie/AppData/Local/Microsoft/Windows/Fonts/SourceHanSansTC-Bold.otf",
+    "path": "SourceHanSansTC-Bold.otf",
     "index": 0
   },
   "body_pt": 40,
